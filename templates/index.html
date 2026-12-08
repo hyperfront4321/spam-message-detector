@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spam Message Detector</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><main class="page"><nav class="topbar"><a class="brand" href="/"><span class="brand-icon">✉</span> MessageGuard</a><span class="top-label">MACHINE LEARNING DEMO</span></nav>
+<section class="hero"><div class="eyebrow"><span class="pulse"></span> SMART MESSAGE CHECK</div>
+<h1>Is your message <span>safe?</span></h1><p class="intro">Paste a text message below and let our machine-learning model check whether it looks like spam.</p>
+<div class="detector-card"><form method="POST"><div class="field-heading"><label for="message">Your message</label><span class="character-hint">Maximum 2,000 characters</span></div>
+<textarea id="message" name="message" maxlength="2000" placeholder="Paste or type a message here..." required>{{ message or '' }}</textarea>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}<button type="submit">Check message <span>→</span></button></form>
+{% if result %}<section class="result {{ 'spam' if result == 'SPAM' else 'safe' }}" aria-live="polite"><div class="result-icon">{{ '!' if result == 'SPAM' else '✓' }}</div><div><div class="result-kicker">MODEL RESULT</div><h2>{{ result }}</h2><p>{{ details }}</p></div></section>{% endif %}
+</div><div class="trust-row"><span>✓ No account required</span><span>✓ Simple ML demonstration</span></div></section>
+<footer><span>MessageGuard</span><span>Built with Python · Flask · Machine Learning</span></footer></main></body></html>
